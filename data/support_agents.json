@@ -1,0 +1,18 @@
+[
+  {
+    "agent_id": "AGT1001",
+    "first_name": "Maya",
+    "last_name": "Bennett",
+    "email": "maya.bennett@example.com",
+    "agent_status": "Active",
+    "role": "support_agent"
+  },
+  {
+    "agent_id": "AGT1002",
+    "first_name": "Ethan",
+    "last_name": "Cole",
+    "email": "ethan.cole@example.com",
+    "agent_status": "Active",
+    "role": "support_agent"
+  }
+]

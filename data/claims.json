@@ -1,0 +1,182 @@
+[
+  {
+    "claim_id": "CLM1001",
+    "policy_id": "POL1001",
+    "claim_type": "Collision",
+    "claim_amount": 4500,
+    "currency": "USD",
+    "submitted_date": "2026-06-10",
+    "claim_status": "Approved"
+  },
+  {
+    "claim_id": "CLM1002",
+    "policy_id": "POL1001",
+    "claim_type": "Windshield Damage",
+    "claim_amount": 800,
+    "currency": "USD",
+    "submitted_date": "2026-09-02",
+    "claim_status": "Settled"
+  },
+  {
+    "claim_id": "CLM1003",
+    "policy_id": "POL1002",
+    "claim_type": "Water Damage",
+    "claim_amount": 12000,
+    "currency": "USD",
+    "submitted_date": "2024-10-18",
+    "claim_status": "Settled"
+  },
+  {
+    "claim_id": "CLM1004",
+    "policy_id": "POL1004",
+    "claim_type": "Hospitalization",
+    "claim_amount": 15000,
+    "currency": "USD",
+    "submitted_date": "2026-03-25",
+    "claim_status": "Approved"
+  },
+  {
+    "claim_id": "CLM1005",
+    "policy_id": "POL1004",
+    "claim_type": "Outpatient Treatment",
+    "claim_amount": 1200,
+    "currency": "USD",
+    "submitted_date": "2026-07-19",
+    "claim_status": "Rejected"
+  },
+  {
+    "claim_id": "CLM1006",
+    "policy_id": "POL1006",
+    "claim_type": "Lost Luggage",
+    "claim_amount": 1500,
+    "currency": "USD",
+    "submitted_date": "2026-01-12",
+    "claim_status": "Settled"
+  },
+  {
+    "claim_id": "CLM1007",
+    "policy_id": "POL1007",
+    "claim_type": "Fire Damage",
+    "claim_amount": 45000,
+    "currency": "USD",
+    "submitted_date": "2026-05-30",
+    "claim_status": "Under Review"
+  },
+  {
+    "claim_id": "CLM1008",
+    "policy_id": "POL1009",
+    "claim_type": "Collision",
+    "claim_amount": 7200,
+    "currency": "USD",
+    "submitted_date": "2025-09-14",
+    "claim_status": "Rejected"
+  },
+  {
+    "claim_id": "CLM1009",
+    "policy_id": "POL1010",
+    "claim_type": "Hospitalization",
+    "claim_amount": 22000,
+    "currency": "USD",
+    "submitted_date": "2026-10-08",
+    "claim_status": "Under Review"
+  },
+  {
+    "claim_id": "CLM1010",
+    "policy_id": "POL1013",
+    "claim_type": "Theft",
+    "claim_amount": 9800,
+    "currency": "USD",
+    "submitted_date": "2026-08-21",
+    "claim_status": "Approved"
+  },
+  {
+    "claim_id": "CLM1011",
+    "policy_id": "POL1015",
+    "claim_type": "Surgery",
+    "claim_amount": 30000,
+    "currency": "USD",
+    "submitted_date": "2026-04-02",
+    "claim_status": "Settled"
+  },
+  {
+    "claim_id": "CLM1012",
+    "policy_id": "POL1016",
+    "claim_type": "Storm Damage",
+    "claim_amount": 18500,
+    "currency": "USD",
+    "submitted_date": "2026-09-28",
+    "claim_status": "Approved"
+  },
+  {
+    "claim_id": "CLM1013",
+    "policy_id": "POL1018",
+    "claim_type": "Trip Cancellation",
+    "claim_amount": 2400,
+    "currency": "USD",
+    "submitted_date": "2026-11-11",
+    "claim_status": "Submitted"
+  },
+  {
+    "claim_id": "CLM1014",
+    "policy_id": "POL1020",
+    "claim_type": "Hospitalization",
+    "claim_amount": 8600,
+    "currency": "USD",
+    "submitted_date": "2026-10-30",
+    "claim_status": "Approved"
+  },
+  {
+    "claim_id": "CLM1015",
+    "policy_id": "POL1021",
+    "claim_type": "Collision",
+    "claim_amount": 5100,
+    "currency": "USD",
+    "submitted_date": "2025-06-07",
+    "claim_status": "Settled"
+  },
+  {
+    "claim_id": "CLM1016",
+    "policy_id": "POL1022",
+    "claim_type": "Medical Emergency",
+    "claim_amount": 3200,
+    "currency": "USD",
+    "submitted_date": "2026-11-25",
+    "claim_status": "Under Review"
+  },
+  {
+    "claim_id": "CLM1017",
+    "policy_id": "POL1023",
+    "claim_type": "Burglary",
+    "claim_amount": 27500,
+    "currency": "USD",
+    "submitted_date": "2026-07-04",
+    "claim_status": "Approved"
+  },
+  {
+    "claim_id": "CLM1018",
+    "policy_id": "POL1023",
+    "claim_type": "Roof Damage",
+    "claim_amount": 14300,
+    "currency": "USD",
+    "submitted_date": "2026-11-18",
+    "claim_status": "Submitted"
+  },
+  {
+    "claim_id": "CLM1019",
+    "policy_id": "POL1025",
+    "claim_type": "Vandalism",
+    "claim_amount": 2100,
+    "currency": "USD",
+    "submitted_date": "2026-11-05",
+    "claim_status": "Under Review"
+  },
+  {
+    "claim_id": "CLM1020",
+    "policy_id": "POL1027",
+    "claim_type": "Flood Damage",
+    "claim_amount": 36000,
+    "currency": "USD",
+    "submitted_date": "2025-08-23",
+    "claim_status": "Settled"
+  }
+]

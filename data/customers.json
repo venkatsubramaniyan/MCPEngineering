@@ -1,0 +1,82 @@
+[
+  {
+    "customer_id": "CUS1001",
+    "first_name": "Aarav",
+    "last_name": "Sharma",
+    "email": "aarav.sharma@example.com",
+    "customer_status": "Active",
+    "role": "customer"
+  },
+  {
+    "customer_id": "CUS1002",
+    "first_name": "Meera",
+    "last_name": "Iyer",
+    "email": "meera.iyer@example.com",
+    "customer_status": "Active",
+    "role": "customer"
+  },
+  {
+    "customer_id": "CUS1003",
+    "first_name": "Rohan",
+    "last_name": "Patel",
+    "email": "rohan.patel@example.com",
+    "customer_status": "Active",
+    "role": "customer"
+  },
+  {
+    "customer_id": "CUS1004",
+    "first_name": "Sofia",
+    "last_name": "Fernandes",
+    "email": "sofia.fernandes@example.com",
+    "customer_status": "Active",
+    "role": "customer"
+  },
+  {
+    "customer_id": "CUS1005",
+    "first_name": "Daniel",
+    "last_name": "Thomas",
+    "email": "daniel.thomas@example.com",
+    "customer_status": "Active",
+    "role": "customer"
+  },
+  {
+    "customer_id": "CUS1006",
+    "first_name": "Priya",
+    "last_name": "Nair",
+    "email": "priya.nair@example.com",
+    "customer_status": "Active",
+    "role": "customer"
+  },
+  {
+    "customer_id": "CUS1007",
+    "first_name": "Arjun",
+    "last_name": "Reddy",
+    "email": "arjun.reddy@example.com",
+    "customer_status": "Inactive",
+    "role": "customer"
+  },
+  {
+    "customer_id": "CUS1008",
+    "first_name": "Elena",
+    "last_name": "Dsouza",
+    "email": "elena.dsouza@example.com",
+    "customer_status": "Active",
+    "role": "customer"
+  },
+  {
+    "customer_id": "CUS1009",
+    "first_name": "Kabir",
+    "last_name": "Khan",
+    "email": "kabir.khan@example.com",
+    "customer_status": "Inactive",
+    "role": "customer"
+  },
+  {
+    "customer_id": "CUS1010",
+    "first_name": "Ananya",
+    "last_name": "Mukherjee",
+    "email": "ananya.mukherjee@example.com",
+    "customer_status": "Active",
+    "role": "customer"
+  }
+]

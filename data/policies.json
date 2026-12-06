@@ -1,0 +1,302 @@
+[
+  {
+    "policy_id": "POL1001",
+    "customer_id": "CUS1001",
+    "policy_type": "Auto",
+    "policy_status": "Active",
+    "coverage_amount": 50000,
+    "currency": "USD",
+    "start_date": "2026-03-15",
+    "expiry_date": "2027-03-15"
+  },
+  {
+    "policy_id": "POL1002",
+    "customer_id": "CUS1001",
+    "policy_type": "Home",
+    "policy_status": "Expired",
+    "coverage_amount": 250000,
+    "currency": "USD",
+    "start_date": "2024-06-01",
+    "expiry_date": "2025-06-01"
+  },
+  {
+    "policy_id": "POL1003",
+    "customer_id": "CUS1001",
+    "policy_type": "Life",
+    "policy_status": "Pending",
+    "coverage_amount": 500000,
+    "currency": "USD",
+    "start_date": "2027-01-01",
+    "expiry_date": "2047-01-01"
+  },
+  {
+    "policy_id": "POL1004",
+    "customer_id": "CUS1002",
+    "policy_type": "Health",
+    "policy_status": "Active",
+    "coverage_amount": 100000,
+    "currency": "USD",
+    "start_date": "2026-01-10",
+    "expiry_date": "2027-01-10"
+  },
+  {
+    "policy_id": "POL1005",
+    "customer_id": "CUS1002",
+    "policy_type": "Auto",
+    "policy_status": "Active",
+    "coverage_amount": 35000,
+    "currency": "USD",
+    "start_date": "2026-05-20",
+    "expiry_date": "2027-05-20"
+  },
+  {
+    "policy_id": "POL1006",
+    "customer_id": "CUS1002",
+    "policy_type": "Travel",
+    "policy_status": "Expired",
+    "coverage_amount": 20000,
+    "currency": "USD",
+    "start_date": "2025-11-01",
+    "expiry_date": "2026-05-01"
+  },
+  {
+    "policy_id": "POL1007",
+    "customer_id": "CUS1003",
+    "policy_type": "Home",
+    "policy_status": "Active",
+    "coverage_amount": 300000,
+    "currency": "USD",
+    "start_date": "2026-02-01",
+    "expiry_date": "2027-02-01"
+  },
+  {
+    "policy_id": "POL1008",
+    "customer_id": "CUS1003",
+    "policy_type": "Life",
+    "policy_status": "Active",
+    "coverage_amount": 750000,
+    "currency": "USD",
+    "start_date": "2025-08-15",
+    "expiry_date": "2045-08-15"
+  },
+  {
+    "policy_id": "POL1009",
+    "customer_id": "CUS1003",
+    "policy_type": "Auto",
+    "policy_status": "Lapsed",
+    "coverage_amount": 40000,
+    "currency": "USD",
+    "start_date": "2025-04-10",
+    "expiry_date": "2026-04-10"
+  },
+  {
+    "policy_id": "POL1010",
+    "customer_id": "CUS1004",
+    "policy_type": "Health",
+    "policy_status": "Active",
+    "coverage_amount": 150000,
+    "currency": "USD",
+    "start_date": "2026-07-01",
+    "expiry_date": "2027-07-01"
+  },
+  {
+    "policy_id": "POL1011",
+    "customer_id": "CUS1004",
+    "policy_type": "Travel",
+    "policy_status": "Active",
+    "coverage_amount": 25000,
+    "currency": "USD",
+    "start_date": "2026-11-15",
+    "expiry_date": "2027-05-15"
+  },
+  {
+    "policy_id": "POL1012",
+    "customer_id": "CUS1004",
+    "policy_type": "Home",
+    "policy_status": "Cancelled",
+    "coverage_amount": 200000,
+    "currency": "USD",
+    "start_date": "2026-01-05",
+    "expiry_date": "2027-01-05"
+  },
+  {
+    "policy_id": "POL1013",
+    "customer_id": "CUS1005",
+    "policy_type": "Auto",
+    "policy_status": "Active",
+    "coverage_amount": 45000,
+    "currency": "USD",
+    "start_date": "2026-04-22",
+    "expiry_date": "2027-04-22"
+  },
+  {
+    "policy_id": "POL1014",
+    "customer_id": "CUS1005",
+    "policy_type": "Life",
+    "policy_status": "Active",
+    "coverage_amount": 1000000,
+    "currency": "USD",
+    "start_date": "2024-09-01",
+    "expiry_date": "2044-09-01"
+  },
+  {
+    "policy_id": "POL1015",
+    "customer_id": "CUS1005",
+    "policy_type": "Health",
+    "policy_status": "Expired",
+    "coverage_amount": 80000,
+    "currency": "USD",
+    "start_date": "2025-10-01",
+    "expiry_date": "2026-10-01"
+  },
+  {
+    "policy_id": "POL1016",
+    "customer_id": "CUS1006",
+    "policy_type": "Home",
+    "policy_status": "Active",
+    "coverage_amount": 275000,
+    "currency": "USD",
+    "start_date": "2026-06-18",
+    "expiry_date": "2027-06-18"
+  },
+  {
+    "policy_id": "POL1017",
+    "customer_id": "CUS1006",
+    "policy_type": "Auto",
+    "policy_status": "Pending",
+    "coverage_amount": 55000,
+    "currency": "USD",
+    "start_date": "2026-12-20",
+    "expiry_date": "2027-12-20"
+  },
+  {
+    "policy_id": "POL1018",
+    "customer_id": "CUS1006",
+    "policy_type": "Travel",
+    "policy_status": "Active",
+    "coverage_amount": 15000,
+    "currency": "USD",
+    "start_date": "2026-10-05",
+    "expiry_date": "2027-04-05"
+  },
+  {
+    "policy_id": "POL1019",
+    "customer_id": "CUS1007",
+    "policy_type": "Life",
+    "policy_status": "Active",
+    "coverage_amount": 600000,
+    "currency": "USD",
+    "start_date": "2025-03-12",
+    "expiry_date": "2045-03-12"
+  },
+  {
+    "policy_id": "POL1020",
+    "customer_id": "CUS1007",
+    "policy_type": "Health",
+    "policy_status": "Active",
+    "coverage_amount": 120000,
+    "currency": "USD",
+    "start_date": "2026-08-01",
+    "expiry_date": "2027-08-01"
+  },
+  {
+    "policy_id": "POL1021",
+    "customer_id": "CUS1007",
+    "policy_type": "Auto",
+    "policy_status": "Expired",
+    "coverage_amount": 30000,
+    "currency": "USD",
+    "start_date": "2024-11-20",
+    "expiry_date": "2025-11-20"
+  },
+  {
+    "policy_id": "POL1022",
+    "customer_id": "CUS1008",
+    "policy_type": "Travel",
+    "policy_status": "Active",
+    "coverage_amount": 18000,
+    "currency": "USD",
+    "start_date": "2026-11-01",
+    "expiry_date": "2027-02-01"
+  },
+  {
+    "policy_id": "POL1023",
+    "customer_id": "CUS1008",
+    "policy_type": "Home",
+    "policy_status": "Active",
+    "coverage_amount": 350000,
+    "currency": "USD",
+    "start_date": "2026-03-30",
+    "expiry_date": "2027-03-30"
+  },
+  {
+    "policy_id": "POL1024",
+    "customer_id": "CUS1008",
+    "policy_type": "Life",
+    "policy_status": "Lapsed",
+    "coverage_amount": 450000,
+    "currency": "USD",
+    "start_date": "2023-07-15",
+    "expiry_date": "2043-07-15"
+  },
+  {
+    "policy_id": "POL1025",
+    "customer_id": "CUS1009",
+    "policy_type": "Auto",
+    "policy_status": "Active",
+    "coverage_amount": 60000,
+    "currency": "USD",
+    "start_date": "2026-09-10",
+    "expiry_date": "2027-09-10"
+  },
+  {
+    "policy_id": "POL1026",
+    "customer_id": "CUS1009",
+    "policy_type": "Health",
+    "policy_status": "Pending",
+    "coverage_amount": 90000,
+    "currency": "USD",
+    "start_date": "2027-01-15",
+    "expiry_date": "2028-01-15"
+  },
+  {
+    "policy_id": "POL1027",
+    "customer_id": "CUS1009",
+    "policy_type": "Home",
+    "policy_status": "Expired",
+    "coverage_amount": 180000,
+    "currency": "USD",
+    "start_date": "2024-12-01",
+    "expiry_date": "2025-12-01"
+  },
+  {
+    "policy_id": "POL1028",
+    "customer_id": "CUS1010",
+    "policy_type": "Life",
+    "policy_status": "Active",
+    "coverage_amount": 850000,
+    "currency": "USD",
+    "start_date": "2026-02-14",
+    "expiry_date": "2046-02-14"
+  },
+  {
+    "policy_id": "POL1029",
+    "customer_id": "CUS1010",
+    "policy_type": "Travel",
+    "policy_status": "Active",
+    "coverage_amount": 22000,
+    "currency": "USD",
+    "start_date": "2026-12-01",
+    "expiry_date": "2027-06-01"
+  },
+  {
+    "policy_id": "POL1030",
+    "customer_id": "CUS1010",
+    "policy_type": "Auto",
+    "policy_status": "Cancelled",
+    "coverage_amount": 38000,
+    "currency": "USD",
+    "start_date": "2026-05-05",
+    "expiry_date": "2027-05-05"
+  }
+]

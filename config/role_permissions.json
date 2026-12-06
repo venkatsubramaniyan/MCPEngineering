@@ -1,0 +1,13 @@
+﻿{
+  "customer": [
+    "get_policy_status",
+    "get_policy_details",
+    "get_claim_status",
+    "get_premium_details"
+  ],
+  "support_agent": [
+    "get_policy_status",
+    "get_policy_details",
+    "get_claim_status"
+  ]
+}
