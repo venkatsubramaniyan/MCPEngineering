@@ -1,13 +1,17 @@
-"""Reusable MCP + OpenAI tool orchestration.
-
-Transport-agnostic and domain-agnostic: callers supply the
-model, prompts and allowlist. Tool failures are never sent back
-to the LLM for a factual answer.
-"""
-
-import json
+"""MCP adapter for shared LLM selection and native MCP execution."""
 
 from utils.logging_config import application_event
+from utils.orchestration_core import (
+    InvalidToolDefinitions as CoreInvalidToolDefinitions,
+    InvalidToolSelection as CoreInvalidToolSelection,
+    SelectedToolCall,
+    ValidatedToolCandidates,
+    build_selection_prompt,
+    filter_tool_definitions,
+    select_tools as select_tools_core,
+    validate_tool_arguments,
+    validate_tool_definitions,
+)
 
 
 class ToolExecutionFailure(Exception):
@@ -81,27 +85,34 @@ def convert_tools_to_openai(mcp_tools):
     ]
 
 
-async def select_tools(llm, model, messages, openai_tools):
-    """Ask the LLM to select tools for the conversation so far."""
-    response = await llm.chat.completions.create(
-        model=model,
-        messages=messages,
-        tools=openai_tools,
-        tool_choice="auto",
+async def select_tools(
+    llm,
+    model,
+    messages,
+    candidates: ValidatedToolCandidates,
+):
+    """Ask the shared selection core to select from validated MCP candidates."""
+    return await select_tools_core(
+        llm,
+        model,
+        messages,
+        candidates,
     )
-    return response.choices[0].message
 
 
-def extract_tool_arguments(tool_call):
-    """Extract the JSON arguments of an LLM tool call."""
-    return json.loads(tool_call.function.arguments)
-
-
-async def execute_tool(mcp_client, tool_name, arguments, allowed_tools):
+async def execute_tool(
+    mcp_client,
+    tool_name,
+    arguments,
+    allowed_tools,
+    candidates: ValidatedToolCandidates,
+):
     """Execute an allowlisted MCP tool without retrying its outcome."""
     if tool_name not in allowed_tools:
         raise ToolExecutionFailure("invalid_input")
-    if not isinstance(arguments, dict):
+    try:
+        validate_tool_arguments(tool_name, arguments, candidates)
+    except CoreInvalidToolSelection:
         raise ToolExecutionFailure("invalid_input")
 
     result = await mcp_client.call_tool(tool_name, arguments)
@@ -120,16 +131,23 @@ async def execute_tool(mcp_client, tool_name, arguments, allowed_tools):
     )[:6000]
 
 
-async def handle_tool_call(mcp_client, tool_call, allowed_tools):
+async def handle_tool_call(
+    mcp_client,
+    tool_call: SelectedToolCall,
+    allowed_tools,
+    candidates: ValidatedToolCandidates,
+):
     """Process a single tool call and return its message and outcome."""
-    tool_name = tool_call.function.name
+    tool_name = tool_call.tool_name
     try:
-        arguments = extract_tool_arguments(tool_call)
+        if not isinstance(tool_call.call_id, str) or not tool_call.call_id:
+            raise ToolExecutionFailure("invalid_input")
         result_text = await execute_tool(
             mcp_client,
             tool_name,
-            arguments,
+            tool_call.arguments,
             allowed_tools,
+            candidates,
         )
     except ToolExecutionFailure as exc:
         application_event(
@@ -142,7 +160,7 @@ async def handle_tool_call(mcp_client, tool_call, allowed_tools):
         return (
             {
                 "role": "tool",
-                "tool_call_id": tool_call.id,
+                "tool_call_id": tool_call.call_id,
                 "content": "Tool execution failed.",
             },
             exc.category,
@@ -159,7 +177,7 @@ async def handle_tool_call(mcp_client, tool_call, allowed_tools):
         return (
             {
                 "role": "tool",
-                "tool_call_id": tool_call.id,
+                "tool_call_id": tool_call.call_id,
                 "content": "Tool execution failed.",
             },
             "temporary",
@@ -174,7 +192,7 @@ async def handle_tool_call(mcp_client, tool_call, allowed_tools):
     return (
         {
             "role": "tool",
-            "tool_call_id": tool_call.id,
+            "tool_call_id": tool_call.call_id,
             "content": result_text,
         },
         None,
@@ -211,21 +229,51 @@ async def run_tool_orchestration(
         print(_user_failure_message("temporary"))
         return
 
-    openai_tools = convert_tools_to_openai(mcp_tools)
+    discovered_names = [tool.name for tool in mcp_tools]
     print(f"Total MCP tools discovered: {len(mcp_tools)}")
-    print(f"Tools exposed to the model: {len(openai_tools)}")
+    print(
+        "Discovered MCP tool names: "
+        + (", ".join(discovered_names) if discovered_names else "none")
+    )
+    try:
+        openai_tools = convert_tools_to_openai(mcp_tools)
+        allowed_candidates = filter_tool_definitions(
+            openai_tools,
+            allowed_tools,
+        )
+        candidates = validate_tool_definitions(
+            allowed_candidates,
+            max_description_length=8192,
+            max_schema_depth=32,
+            max_schema_nodes=8192,
+            strict_schema=False,
+            require_description=False,
+        )
+    except CoreInvalidToolDefinitions as exc:
+        application_event(
+            "mcp_tool_definitions_invalid",
+            component="mcp_orchestrator",
+            error_type=type(exc).__name__,
+            reason="invalid_discovered_tools",
+            outcome="error",
+        )
+        print(_user_failure_message("temporary"))
+        return
 
     messages = [
-        {"role": "system", "content": system_prompt},
+        {
+            "role": "system",
+            "content": build_selection_prompt(system_prompt),
+        },
         {"role": "user", "content": user_prompt},
     ]
 
     try:
-        assistant_message = await select_tools(
+        selection = await select_tools(
             llm,
             model,
             messages,
-            openai_tools,
+            candidates,
         )
     except Exception as exc:
         application_event(
@@ -237,17 +285,34 @@ async def run_tool_orchestration(
         print(_user_failure_message("temporary"))
         return
 
+    diagnostics = selection.diagnostics
+    print(
+        "LLM request made: "
+        + ("yes" if diagnostics.request_made else "no")
+    )
+    print(f"Tools exposed to the model: {diagnostics.tool_count}")
+    print(
+        "Names exposed to the model: "
+        + (", ".join(diagnostics.tool_names) if diagnostics.tool_names else "none")
+    )
+
+    assistant_message = selection.assistant_message
+    if assistant_message is None:
+        print("No permitted tools are available for this request.")
+        return
+
     messages.append(assistant_message)
 
-    if not assistant_message.tool_calls:
+    if not selection.tool_calls:
         print(assistant_message.content or "")
         return
 
-    for tool_call in assistant_message.tool_calls:
+    for tool_call in selection.tool_calls:
         tool_message, failure_category = await handle_tool_call(
             mcp_client,
             tool_call,
             allowed_tools,
+            candidates,
         )
         if failure_category:
             print(_user_failure_message(failure_category))

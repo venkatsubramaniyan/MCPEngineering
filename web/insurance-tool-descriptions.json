@@ -1,0 +1,6 @@
+{
+  "get_policy_status": "Return only the policy_status string for an authorized policy ID. Does not provide policy details, premium or payment information, or claim information.",
+  "get_policy_details": "Return the authorized policy record fields: policy_id, customer_id, policy_type, policy_status, coverage_amount, currency, start_date, and expiry_date. Does not provide premium or payment information or any claim information.",
+  "get_claim_status": "Return only the claim_status string for an authorized claim ID. Does not provide claim amount, type, submitted date, policy details, or premium or payment information.",
+  "get_premium_details": "Return the authorized premium record fields: premium_id, policy_id, premium_amount, currency, payment_frequency, last_payment_date, next_due_date, and payment_status. Does not provide policy details or any claim information."
+}

@@ -5,116 +5,26 @@ call time. Invalid configuration always fails closed by raising
 an internal RuntimeError; unknown roles/tools are denied.
 """
 
-import json
 import inspect
 import re
 import time
 from functools import wraps
-from pathlib import Path
 from typing import Callable, TypeVar, cast
 
 from mcp.server.mcpserver.exceptions import ToolError
 
 from security.auth_middleware import get_authenticated_identity
+from security.permission_service import is_data_allowed, is_tool_allowed
 from utils.logging_config import (
     application_event,
     request_context,
     security_audit,
 )
 
-CONFIG_PATH = (
-    Path(__file__).resolve().parent.parent
-    / "config"
-    / "role_permissions.json"
-)
-
 F = TypeVar("F", bound=Callable)
 _DENIED_MESSAGE = "Permission denied"
 _POLICY_ID = re.compile(r"^POL\d{4}$")
 _CLAIM_ID = re.compile(r"^CLM\d{4}$")
-
-
-def _load_permissions() -> dict[str, list[str]]:
-    """Load and validate the role permission configuration."""
-    if not CONFIG_PATH.is_file():
-        raise RuntimeError("Missing role permission configuration")
-
-    try:
-        permissions = json.loads(
-            CONFIG_PATH.read_text(encoding="utf-8-sig")
-        )
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        raise RuntimeError(
-            "Invalid role permission configuration"
-        ) from None
-
-    if not isinstance(permissions, dict):
-        raise RuntimeError("Invalid role permission configuration")
-
-    for role, tools in permissions.items():
-        if (
-            not isinstance(role, str)
-            or not role.strip()
-            or not isinstance(tools, list)
-            or any(not isinstance(tool, str) or not tool.strip() for tool in tools)
-            or len(tools) != len(set(tools))
-        ):
-            raise RuntimeError("Invalid role permission configuration")
-
-    return permissions
-
-
-def is_tool_allowed(role: str, tool_name: str) -> bool:
-    """Return whether the role is explicitly allowed to use a tool.
-
-    Invalid or unknown arguments are denied. Missing or malformed
-    configuration raises a sanitized RuntimeError; access is never
-    granted when configuration cannot be validated.
-    """
-    if (
-        not isinstance(role, str)
-        or not role.strip()
-        or not isinstance(tool_name, str)
-        or not tool_name.strip()
-    ):
-        return False
-
-    permissions = _load_permissions()
-    allowed_tools = permissions.get(role)
-
-    if allowed_tools is None:
-        return False
-
-    return tool_name in allowed_tools
-
-
-def is_data_allowed(
-    user_id: str,
-    role: str,
-    owner_customer_id: str,
-) -> bool:
-    """Return whether an identity may access a customer-owned record.
-
-    The caller supplies the record owner; this function does not
-    load or inspect business datasets.
-    """
-    if (
-        not isinstance(user_id, str)
-        or not user_id.strip()
-        or not isinstance(role, str)
-        or not role.strip()
-        or not isinstance(owner_customer_id, str)
-        or not owner_customer_id.strip()
-    ):
-        return False
-
-    if role == "customer":
-        return user_id == owner_customer_id
-
-    if role == "support_agent":
-        return True
-
-    return False
 
 
 def require_tool_permission(tool_name: str) -> Callable[[F], F]:

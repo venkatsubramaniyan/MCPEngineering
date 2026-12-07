@@ -32,8 +32,8 @@ USER_PROMPT = (
     "Playwright GitHub repository."
 )
 
-# All discovered tools are exposed to the LLM.
-# Only these read-only operations are permitted to execute.
+# Only these read-only operations are exposed to the LLM and permitted
+# to execute. The GitHub MCP server remains responsible for authorization.
 READ_ONLY_TOOLS = {
     "get_me",
     "get_commit",

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Insurance Assistant</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script type="module" src="/assets/app.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <p class="eyebrow">Insurance services</p>
+        <h1>Welcome</h1>
+        <p class="intro">Sign in to open your assistant workspace.</p>
+      </header>
+
+      <section id="login-section" class="panel" aria-labelledby="login-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Secure access</p>
+            <h2 id="login-title">Sign in</h2>
+          </div>
+          <span class="status-dot" aria-hidden="true"></span>
+        </div>
+        <form id="login-form">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            required
+          >
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+          <button id="login-button" class="primary-button" type="submit">
+            Sign in
+          </button>
+          <p id="login-message" class="message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section
+        id="chat-section"
+        class="panel chat-panel"
+        aria-labelledby="chat-title"
+        hidden
+      >
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Your workspace</p>
+            <h2 id="chat-title">Insurance assistant</h2>
+          </div>
+          <button id="logout-button" class="secondary-button" type="button">
+            Log out
+          </button>
+        </div>
+        <form id="query-form">
+          <label for="query">How can we help?</label>
+          <textarea
+            id="query"
+            name="query"
+            rows="4"
+            placeholder="Type your question"
+            required
+          ></textarea>
+          <button class="primary-button" type="submit">Submit query</button>
+        </form>
+        <div
+          id="response-area"
+          class="response-area"
+          role="status"
+          aria-live="polite"
+        >The assistant is ready for your question.</div>
+      </section>
+
+      <footer class="site-footer">
+        <span>MCPEngineering</span>
+        <span>Local development</span>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -24,15 +24,14 @@ MODEL = "gpt-4o"
 
 SYSTEM_PROMPT = (
     "You are an insurance assistant. "
-    "Select the appropriate tool based on the user's request. "
-    "Retrieve policy status, policy details, claim status "
-    "and premium details using the available tools. "
     "Do not invent insurance information. "
     "If a required policy ID or claim ID is missing, "
     "ask the user to provide it. "
     "If a record is not found, communicate that clearly."
 )
 
+# Local exposure cap; role permissions come from authenticated MCP discovery
+# and are independently enforced again when a tool is invoked.
 ALLOWED_TOOLS = {
     "get_policy_status",
     "get_policy_details",
